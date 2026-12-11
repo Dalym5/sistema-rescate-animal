@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit · Sistema de Rescate y Adopción Animal</title>
+  <meta name="description" content="Librería de componentes UI en CSS3 puro: botones, formularios, tarjetas y badges.">
+
+  <!-- Fuente opcional: si no carga, se usa la tipografía del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>UI Kit del sistema de rescate</h1>
+      <p>Componentes reutilizables en CSS3 puro para la línea gráfica del sistema de gestión de rescates y adopciones.</p>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+
+    <!-- ========== BOTONES ========== -->
+    <section class="section" aria-labelledby="titulo-botones">
+      <h2 id="titulo-botones">Botones</h2>
+      <p class="section__intro">Usa la clase base <code>.btn</code> junto con un modificador. Prueba <kbd>Tab</kbd> para ver el foco y pasa el cursor para ver el estado hover.</p>
+      <div class="stack-row">
+        <button type="button" class="btn btn--primary">Reportar rescate</button>
+        <button type="button" class="btn btn--secondary">Ver detalles</button>
+        <button type="button" class="btn btn--danger">Eliminar caso</button>
+        <button type="button" class="btn btn--primary" disabled>No disponible</button>
+      </div>
+    </section>
+
+    <!-- ========== FORMULARIOS ========== -->
+    <section class="section" aria-labelledby="titulo-formularios">
+      <h2 id="titulo-formularios">Formularios</h2>
+      <p class="section__intro">Campos con borde, relleno cómodo y sombreado al recibir el foco.</p>
+      <form class="grid" action="#" onsubmit="return false;">
+        <div class="form-field">
+          <label class="form-label" for="nombre">Nombre del animal</label>
+          <input class="form-control" type="text" id="nombre" name="nombre" placeholder="Ej. Luna" autocomplete="off">
+          <span class="form-hint">Si no tiene nombre, escribe "Sin nombre".</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="especie">Especie</label>
+          <select class="form-control" id="especie" name="especie">
+            <option value="">Selecciona una opción</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="urgencia">Nivel de urgencia</label>
+          <select class="form-control" id="urgencia" name="urgencia">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="contacto">Teléfono de contacto</label>
+          <input class="form-control form-control--error" type="tel" id="contacto" name="contacto"
+                 aria-invalid="true" aria-describedby="contacto-error" value="09123">
+          <span class="form-error" id="contacto-error">Ingresa los 10 dígitos del teléfono.</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== TARJETAS ========== -->
+    <section class="section" aria-labelledby="titulo-tarjetas">
+      <h2 id="titulo-tarjetas">Tarjetas</h2>
+      <p class="section__intro">Contenedor con sombra y bordes redondeados para mostrar la información de cada animal rescatado.</p>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">L</div>
+          <div class="card__body">
+            <h3 class="card__title">Luna</h3>
+            <p class="card__meta">Perro mestizo · 2 años · Santo Domingo</p>
+            <div class="card__badges">
+              <span class="badge badge--high">Urgencia alta</span>
+              <span class="badge badge--info">En tratamiento</span>
+            </div>
+            <p>Rescatada con una herida en la pata. Necesita curaciones diarias.</p>
+          </div>
+          <div class="card__footer">
+            <button type="button" class="btn btn--primary">Ver caso</button>
+            <button type="button" class="btn btn--secondary">Editar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">M</div>
+          <div class="card__body">
+            <h3 class="card__title">Michi</h3>
+            <p class="card__meta">Gato · 6 meses · Quito</p>
+            <div class="card__badges">
+              <span class="badge badge--medium">Urgencia media</span>
+              <span class="badge badge--info">Rescatado</span>
+            </div>
+            <p>Encontrado en una bodega. Está sano y busca un hogar temporal.</p>
+          </div>
+          <div class="card__footer">
+            <button type="button" class="btn btn--primary">Ver caso</button>
+            <button type="button" class="btn btn--secondary">Editar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">R</div>
+          <div class="card__body">
+            <h3 class="card__title">Rocky</h3>
+            <p class="card__meta">Perro · 4 años · Manta</p>
+            <div class="card__badges">
+              <span class="badge badge--low">Urgencia baja</span>
+              <span class="badge badge--done">En adopción</span>
+            </div>
+            <p>Vacunado y esterilizado. Es tranquilo y se lleva bien con niños.</p>
+          </div>
+          <div class="card__footer">
+            <button type="button" class="btn btn--primary">Adoptar</button>
+            <button type="button" class="btn btn--danger">Descartar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== BADGES ========== -->
+    <section class="section" aria-labelledby="titulo-badges">
+      <h2 id="titulo-badges">Badges</h2>
+      <p class="section__intro">Etiquetas para la urgencia del caso (con punto de color, para no depender solo del color) y para su estado.</p>
+      <div class="stack-row">
+        <span class="badge badge--high">Alta</span>
+        <span class="badge badge--medium">Media</span>
+        <span class="badge badge--low">Baja</span>
+        <span class="badge badge--info">En tratamiento</span>
+        <span class="badge badge--done">Adoptado</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Actividad 5 · Desarrollo de Sistemas Informáticos · Universidad Técnica de Manabí</p>
+    </div>
+  </footer>
+
+</body>
+</html>
